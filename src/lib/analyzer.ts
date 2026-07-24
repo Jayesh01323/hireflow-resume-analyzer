@@ -248,14 +248,14 @@ function detectSectionsByRegex(rawText: string): SectionMap {
   const text = normalize(rawText);
   
   // Define section patterns in order (longer patterns first to avoid partial matches)
-  // Use word boundaries to avoid matching section headers within content
+  // Use newline boundaries to avoid matching section headers within inline content
   const sectionPatterns = [
-    { key: "summary" as keyof SectionMap, patterns: [/\bprofessional\s+summary\b/gi, /\bcareer\s+objective\b/gi, /\bobjective\b/gi, /\bprofile\b/gi, /\bsummary\b/gi] },
-    { key: "skills" as keyof SectionMap, patterns: [/\btechnical\s+skills\b/gi, /\btech\s+stack\b/gi, /\bcore\s+competencies\b/gi, /\btechnologies\b/gi, /\bskills\b/gi] },
-    { key: "experience" as keyof SectionMap, patterns: [/\bwork\s+experience\b/gi, /\bprofessional\s+experience\b/gi, /\bemployment\b/gi, /\bexperience\b/gi] },
-    { key: "education" as keyof SectionMap, patterns: [/\beducational\s+background\b/gi, /\bacademic\s+background\b/gi, /\beducation\b/gi] },
-    { key: "projects" as keyof SectionMap, patterns: [/\bpersonal\s+projects\b/gi, /\bkey\s+projects\b/gi, /\bportfolio\b/gi, /\bprojects\b/gi] },
-    { key: "certifications" as keyof SectionMap, patterns: [/\bcertifications\b/gi, /\blicenses\b/gi, /\bawards\b/gi] },
+    { key: "summary" as keyof SectionMap, patterns: [/(?:^|\n)\s*professional\s+summary\b/gi, /(?:^|\n)\s*career\s+objective\b/gi, /(?:^|\n)\s*objective\b/gi, /(?:^|\n)\s*profile\b/gi, /(?:^|\n)\s*summary\b/gi] },
+    { key: "skills" as keyof SectionMap, patterns: [/(?:^|\n)\s*technical\s+skills\b/gi, /(?:^|\n)\s*tech\s+stack\b/gi, /(?:^|\n)\s*core\s+competencies\b/gi, /(?:^|\n)\s*technologies\b/gi, /(?:^|\n)\s*skills\b/gi] },
+    { key: "experience" as keyof SectionMap, patterns: [/(?:^|\n)\s*work\s+experience\b/gi, /(?:^|\n)\s*professional\s+experience\b/gi, /(?:^|\n)\s*employment\b/gi, /(?:^|\n)\s*experience\b/gi] },
+    { key: "education" as keyof SectionMap, patterns: [/(?:^|\n)\s*educational\s+background\b/gi, /(?:^|\n)\s*academic\s+background\b/gi, /(?:^|\n)\s*education\b/gi] },
+    { key: "projects" as keyof SectionMap, patterns: [/(?:^|\n)\s*personal\s+projects\b/gi, /(?:^|\n)\s*key\s+projects\b/gi, /(?:^|\n)\s*portfolio\b/gi, /(?:^|\n)\s*projects\b/gi] },
+    { key: "certifications" as keyof SectionMap, patterns: [/(?:^|\n)\s*certifications\b/gi, /(?:^|\n)\s*licenses\b/gi, /(?:^|\n)\s*awards\b/gi] },
   ];
 
   // Find all section header positions

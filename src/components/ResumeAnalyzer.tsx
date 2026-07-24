@@ -117,9 +117,26 @@ export default function ResumeAnalyzer({ onBack }: { onBack: () => void }) {
         console.log(`[PDF Extraction] Processing page ${i}/${pdf.numPages}`);
         const page = await pdf.getPage(i);
         const textContent = await page.getTextContent();
-        const pageText = textContent.items
-          .map((item) => ("str" in item ? item.str : ""))
-          .join(" ");
+
+        let pageText = "";
+        let lastY: number | null = null;
+
+        for (const item of textContent.items) {
+          if (!("str" in item)) continue;
+
+          // PDFJS item.transform[5] is the Y-coordinate
+          const currentY = item.transform[5];
+
+          if (lastY !== null && Math.abs(currentY - lastY) > 5) {
+            pageText += "\n";
+          } else if (lastY !== null) {
+            pageText += " ";
+          }
+
+          pageText += item.str;
+          lastY = currentY;
+        }
+
         fullText += pageText + "\n";
         console.log(`[PDF Extraction] Page ${i} extracted, text length:`, pageText.length);
       }
